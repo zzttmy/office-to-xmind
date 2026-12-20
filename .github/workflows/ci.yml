@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile scripts
+        run: python -m py_compile scripts/*.py tests/smoke_test.py
+
+      - name: Smoke test (extract -> build -> validate)
+        run: python tests/smoke_test.py
+
+      - name: Build and validate example
+        run: |
+          mkdir -p dist
+          python scripts/build_xmind.py examples/sample-mind.json --out-dir dist
+          python scripts/validate_xmind.py "dist/第3章 燃料燃烧计算.xmind"
+
+      - name: Check SKILL.md frontmatter
+        run: |
+          python - <<'PY'
+          import re, sys
+          text = open("SKILL.md", encoding="utf-8").read()
+          m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+          assert m, "SKILL.md must start with YAML frontmatter"
+          fm = m.group(1)
+          for key in ("name:", "description:", "agent_created:"):
+              assert key in fm, "missing %s in frontmatter" % key
+          assert "name: office-to-xmind" in fm
+          print("frontmatter ok")
+          PY

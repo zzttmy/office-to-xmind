@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.org/office-to-xmind/mind.schema.json",
+  "title": "mind.json — 整理后的导图输入（build_xmind.py）",
+  "description": "由模型按 references/conversion-rules.md 从 outline.json 语义整理得到；字段与业务规则一致。",
+  "type": "object",
+  "required": ["title", "branches"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "根节点标题，如：第5章 煤粉燃烧理论基础及燃烧设备"
+    },
+    "filename": {
+      "type": "string",
+      "description": "输出文件名（可省略 .xmind 后缀）；缺省时用 title。非法字符会被移除。"
+    },
+    "note": {
+      "type": "string",
+      "description": "根节点备注：对应源文件的章节/页码范围与截图说明。建议必填。"
+    },
+    "emphasis": {
+      "type": "boolean",
+      "default": false,
+      "description": "根节点是否加粗标红（默认否）"
+    },
+    "branches": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "$ref": "#/definitions/node" },
+      "description": "一级分支，建议 3–6 个，按源文档顺序排列"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "node": {
+      "type": "object",
+      "required": ["title"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "节点文字（纯文本，不含换行、不含 Markdown/LaTeX）；正文建议 ≤ 60 字"
+        },
+        "note": {
+          "type": "string",
+          "description": "节点备注（补充说明、公式变量释义等）"
+        },
+        "emphasis": {
+          "type": "boolean",
+          "default": false,
+          "description": "true 时加粗标红（#C0392B）；每张导图建议 5–10 个"
+        },
+        "image": {
+          "type": "string",
+          "description": "截图路径（JPEG/PNG），相对 mind.json 所在目录；嵌入后显示宽 640px"
+        },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/node" },
+          "description": "子节点；含根节点总深度建议 ≤ 5"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

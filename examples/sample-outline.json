@@ -1,0 +1,105 @@
+{
+  "source": "第3章 燃料燃烧计算（样例课件）.pptx",
+  "kind": "pptx",
+  "generated_at": "2026-12-20T20:40:00",
+  "document_title": "第3章 燃料燃烧计算",
+  "chapter": { "number": "3", "title": "第3章 燃料燃烧计算" },
+  "stats": { "units": 14, "sections": 3, "tables": 1, "notes": 1, "media": 9, "low_text": 1 },
+  "sections": [
+    { "heading": "3.1 燃料成分与发热量", "level": 1 },
+    { "heading": "3.2 理论空气量与烟气量", "level": 1 },
+    { "heading": "3.3 过量空气系数与烟气焓", "level": 1 }
+  ],
+  "pages": [
+    {
+      "index": 1, "title": "第3章 燃料燃烧计算", "role": "cover",
+      "bullets": [], "tables": [], "notes": "", "low_text": false, "media": 4
+    },
+    {
+      "index": 2, "title": "本章主要内容", "role": "toc",
+      "bullets": ["3.1 燃料成分与发热量", "3.2 理论空气量与烟气量", "3.3 过量空气系数与烟气焓"],
+      "tables": [], "notes": "", "low_text": false, "media": 0
+    },
+    {
+      "index": 3, "title": "重点与难点", "role": "focus",
+      "bullets": ["重点：收到基发热量的换算、理论空气量与理论烟气量的计算", "难点：烟气焓的计算"],
+      "tables": [], "notes": "", "low_text": false, "media": 0
+    },
+    {
+      "index": 4, "title": "3.1 燃料成分与发热量", "role": "transition",
+      "bullets": [], "tables": [], "notes": "", "low_text": false, "media": 0
+    },
+    {
+      "index": 5, "title": "一、燃料的化学成分", "role": "content",
+      "bullets": [
+        "1.可燃成分：碳、氢、硫",
+        "2.不可燃成分：氧、氮、灰分、水分",
+        "3.成分基准：收到基ar、空气干燥基ad、干燥基d、干燥无灰基daf"
+      ],
+      "tables": [], "notes": "", "low_text": false, "media": 3
+    },
+    {
+      "index": 6, "title": "二、发热量", "role": "content",
+      "bullets": [
+        "1.高位发热量Qgr,v,ar：燃料完全燃烧，烟气中水蒸气凝结放热时的发热量",
+        "2.低位发热量Qnet,v,ar：水蒸气不凝结放热时的发热量；工程计算以低位发热量为基准",
+        "3.换算：Qgr,v,ar=Qnet,v,ar+25.1(9Har+Mar)"
+      ],
+      "tables": [
+        ["煤种 | 收到基低位发热量 Qnet,v,ar (MJ/kg)", "无烟煤 | 20~25", "烟煤 | 15~30", "褐煤 | 8~15"]
+      ],
+      "notes": "常见煤种发热量范围见表", "low_text": false, "media": 0
+    },
+    {
+      "index": 7, "title": "三、发热量的换算", "role": "content",
+      "bullets": [],
+      "tables": [], "notes": "", "low_text": true, "media": 1
+    },
+    {
+      "index": 8, "title": "3.2 理论空气量与烟气量", "role": "content",
+      "bullets": ["一、理论空气量", "二、理论烟气量"],
+      "tables": [], "notes": "", "low_text": false, "media": 0
+    },
+    {
+      "index": 9, "title": "一、理论空气量", "role": "content",
+      "bullets": [
+        "1.定义：1kg收到基燃料完全燃烧所需的理论空气量",
+        "2.计算式：V0=0.0889(Car+0.375Sar)+0.265Har−0.0333Oar，m3/kg"
+      ],
+      "tables": [], "notes": "", "low_text": false, "media": 0
+    },
+    {
+      "index": 10, "title": "二、理论烟气量", "role": "content",
+      "bullets": [
+        "1.三原子气体：VRO2=0.01866(Car+0.375Sar)",
+        "2.理论氮气：VN20=0.79V0+0.008Nar",
+        "3.理论水蒸气：VH2O0=0.111Har+0.0124Mar+0.0161V0",
+        "4.理论烟气量：Vy0=VRO2+VN20+VH2O0"
+      ],
+      "tables": [], "notes": "", "low_text": false, "media": 0
+    },
+    {
+      "index": 11, "title": "3.3 过量空气系数与烟气焓", "role": "content",
+      "bullets": [
+        "1.过量空气系数：α=实际空气量/理论空气量",
+        "2.实际烟气量：Vy=Vy0+1.0161(α−1)V0",
+        "3.烟气焓：Hy=Hy0+(α−1)Hk0，Hk0为理论空气焓"
+      ],
+      "tables": [], "notes": "", "low_text": false, "media": 0
+    },
+    {
+      "index": 12, "title": "本节小结", "role": "summary",
+      "bullets": ["发热量基准与换算；理论空气量、理论烟气量的组成与计算"],
+      "tables": [], "notes": "", "low_text": false, "media": 0
+    },
+    {
+      "index": 13, "title": "思考题", "role": "homework",
+      "bullets": ["1.为什么工程计算采用低位发热量？", "2.写出理论烟气量的组成"],
+      "tables": [], "notes": "", "low_text": false, "media": 0
+    },
+    {
+      "index": 14, "title": "END", "role": "end",
+      "bullets": [], "tables": [], "notes": "", "low_text": false, "media": 0
+    }
+  ]
+}

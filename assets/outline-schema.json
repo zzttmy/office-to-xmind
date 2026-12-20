@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.org/office-to-xmind/outline.schema.json",
+  "title": "outline.json — 机械提取结果（extract_outline.py）",
+  "description": "只做抽取不做删改；role/low_text 是草稿提示，整理阶段需复核。",
+  "type": "object",
+  "required": ["source", "kind", "document_title", "stats", "sections", "pages"],
+  "properties": {
+    "source": { "type": "string", "description": "源文件名（不含路径）" },
+    "kind": { "type": "string", "enum": ["pptx", "docx"] },
+    "generated_at": { "type": "string", "description": "ISO 8601 本地时间" },
+    "document_title": { "type": "string", "description": "推断的文档标题；识别到“第N章”时为 第N章 章节名" },
+    "chapter": {
+      "type": ["object", "null"],
+      "required": ["number", "title"],
+      "properties": {
+        "number": { "type": "string", "description": "阿拉伯或中文数字，如 5、十" },
+        "title": { "type": "string", "description": "第N章 章节名" }
+      },
+      "additionalProperties": false
+    },
+    "stats": {
+      "type": "object",
+      "required": ["units", "sections", "tables", "notes", "media", "low_text"],
+      "properties": {
+        "units": { "type": "integer", "description": "幻灯片页数（pptx）或标题块数（docx）" },
+        "sections": { "type": "integer" },
+        "tables": { "type": "integer" },
+        "notes": { "type": "integer", "description": "带演讲者备注的单元数" },
+        "media": { "type": "integer", "description": "pptx 中引用的图片数" },
+        "low_text": { "type": "integer", "description": "几乎无文字、应优先截图的单元数" }
+      },
+      "additionalProperties": false
+    },
+    "sections": {
+      "type": "array",
+      "description": "文档中出现的节标题（去重、按出现顺序）",
+      "items": {
+        "type": "object",
+        "required": ["heading", "level"],
+        "properties": {
+          "heading": { "type": "string", "description": "原文节标题，如 5.1 燃烧的基本理论" },
+          "level": { "type": "integer", "minimum": 1, "maximum": 6 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "title", "role", "bullets", "tables", "notes", "low_text"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 1 },
+          "title": { "type": "string", "description": "页面/段落标题，可能为空" },
+          "role": {
+            "type": "string",
+            "enum": ["cover", "toc", "focus", "transition", "content", "summary", "homework", "end"],
+            "description": "页面角色草稿判定"
+          },
+          "bullets": { "type": "array", "items": { "type": "string" }, "description": "正文段落/要点（已去项目符号）" },
+          "tables": {
+            "type": "array",
+            "description": "表格列表；每个表格是若干行，每行为单元格以 ' | ' 连接",
+            "items": { "type": "array", "items": { "type": "string" } }
+          },
+          "notes": { "type": "string", "description": "演讲者备注（pptx）" },
+          "low_text": { "type": "boolean", "description": "true 表示文字极少，是截图候选页" },
+          "media": { "type": "integer", "description": "该页引用的图片数（pptx）" },
+          "level": { "type": "integer", "description": "docx 标题级别（仅 docx）" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

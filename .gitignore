@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# 构建与测试产物
+dist/
+build/
+*.egg-info/
+第*章 *.xmind
+!examples/sample-mind.json
+*.xmind.part
+
+# 中间提取结果（体积大，不入库）
+outline.json
+outline.md
+slides/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Office 临时文件
+~$*.ppt*
+~$*.doc*
